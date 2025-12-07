@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Projets – Tom Coudroy</title>
+
+  <!-- mêmes assets que les autres pages -->
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+</head>
+<body>
+
+  <!-- Navigation identique -->
+  <nav class="nav-glass">
+    <div class="nav-container">
+      <a href="index.html" class="logo"><span class="logo-text">TC</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="experiences.html">Expériences</a></li>
+        <li><a href="etudes.html">Études</a></li>
+        <li><a href="projets.html" class="active">Projets</a></li>
+        <li><a href="contact.html" class="nav-cta">Contact</a></li>
+      </ul>
+      <button class="menu-toggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Contenu page projets -->
+  <section class="experiences-page">
+    <div class="container">
+      <div class="section-header reveal-element">
+        <span class="section-tag">Portfolio</span>
+        <h1 class="section-title">Mes Projets</h1>
+        <p style="color: rgba(255,255,255,0.7); max-width: 700px; margin: 1rem auto;">
+          Sélection de projets en communication, contenus et marketing musical.
+        </p>
+      </div>
+
+      <!-- grille responsive réutilisant la DA existante -->
+      <div class="about-grid">
+        <!-- Carte projet 1 -->
+        <article class="glass-card reveal-element">
+          <h3 style="font-family: var(--font-display); margin-bottom:.5rem;">🎵 Mon CV Vidéo</h3>
+          <p style="color:rgba(255,255,255,.75); line-height:1.8;">
+            Un format court pour découvrir mon profil d’administration & production culturelle, mes expériences et ma valeur sur mes différents projets.
+          </p>
+          <div class="hero-buttons" style="margin-top:1rem;">
+            <a class="btn-primary" href="#" target="_blank" href="article-cv-video.html" rel="noopener">Écouter</a>
+          </div>
+        </article>
+
+        <!-- Carte projet 2 -->
+        <article class="glass-card reveal-element delay-1">
+          <h3 style="font-family: var(--font-display); margin-bottom:.5rem;">📱 Campagne TikTok virale</h3>
+          <p style="color:rgba(255,255,255,.75); line-height:1.8;">
+            Campagne pour un artiste émergent : 500k vues et +3000 followers en 2 semaines.
+          </p>
+          <div class="hero-buttons" style="margin-top:1rem;">
+            <a class="btn-primary" href="#" target="_blank" rel="noopener">Voir le cas</a>
+          </div>
+        </article>
+
+        <!-- Carte projet 3 -->
+        <article class="glass-card reveal-element delay-2">
+          <h3 style="font-family: var(--font-display); margin-bottom:.5rem;">🎤 Événement showcase</h3>
+          <p style="color:rgba(255,255,255,.75); line-height:1.8;">
+            Organisation d’un showcase (booking invités, com’, captation). 150 participants, 20 médias présents.
+          </p>
+          <div class="hero-buttons" style="margin-top:1rem;">
+            <a class="btn-primary" href="#" target="_blank" rel="noopener">Galerie</a>
+          </div>
+        </article>
+
+        <!-- Ajoute d’autres cartes au besoin en copiant/collant -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer identique -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-left">
+          <div class="footer-logo"><span class="logo-text">TC</span></div>
+          <p class="footer-description">Étudiant en communication passionné par l'industrie musicale.</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-column">
+            <h4>Navigation</h4>
+            <ul>
+              <li><a href="index.html">Accueil</a></li>
+              <li><a href="experiences.html">Expériences</a></li>
+              <li><a href="etudes.html">Études</a></li>
+              <li><a href="projets.html">Projets</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h4>Social</h4>
+            <ul class="social-links">
+              <li><a href="https://linkedin.com" target="_blank" class="social-link">LinkedIn</a></li>
+              <li><a href="https://soundcloud.com" target="_blank" class="social-link">SoundCloud</a></li>
+              <li><a href="https://instagram.com" target="_blank" class="social-link">Instagram</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2025 Tom Coudroy. Tous droits réservés.</p></div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

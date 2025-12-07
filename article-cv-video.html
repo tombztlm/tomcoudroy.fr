@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="fr" itemscope itemtype="https://schema.org/CreativeWork">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CV Vidéo — Article</title>
+  <meta name="description" content="Présentation détaillée du projet : contexte, objectifs, processus, résultats, livrables et enseignements clés." />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Nom du projet — Article" />
+  <meta property="og:description" content="Présentation détaillée du projet avec métriques, galerie et livrables." />
+  <meta property="og:image" content="/cover-projet.jpg" />
+  <meta property="og:url" content="https://exemple.com/projets/nom-du-projet" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Fonts & Styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    /* Mini styles locaux pour la TOC & pager (réutilise votre thème) */
+    .toc { position: sticky; top: 7.5rem; max-height: 70vh; overflow: auto; }
+    .toc h3 { font-family: var(--font-display); margin-bottom: .75rem; font-size: 1rem; }
+    .toc a { color: rgba(255,255,255,.8); text-decoration: none; font-size: .95rem; }
+    .toc a[aria-current="true"] { color: #fff; }
+    .toc ul { list-style: none; padding-left: 0; display: grid; gap: .4rem; }
+    .article-layout { display: grid; grid-template-columns: minmax(220px,280px) 1fr; gap: 2rem; }
+    @media (max-width: 1024px){ .article-layout { grid-template-columns: 1fr; } .toc { position: relative; top: 0; max-height: none; } }
+    .pager { display:flex; justify-content:space-between; gap:1rem; margin-top:2.5rem; }
+    .pager a { display:inline-flex; align-items:center; gap:.6rem; text-decoration:none; color:#fff; padding:.85rem 1.1rem; border-radius:999px; background: var(--glass-bg); border:1px solid var(--glass-border);} 
+    .pager a:hover { background: rgba(255,255,255,.1); }
+    .meta-badges { display:flex; flex-wrap:wrap; gap:.6rem 1rem; margin-top: .75rem; }
+    .meta-badge { font-size:.92rem; padding:.4rem .75rem; border-radius:999px; border:1px solid var(--glass-border); background: var(--glass-bg); color: rgba(255,255,255,.9); }
+    .kpis { display:grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap:1rem; margin: 1.5rem 0 0; }
+    .kpi { text-align:center; padding:1.25rem 1rem; border-radius:16px; background: var(--glass-bg); border:1px solid var(--glass-border); }
+    .kpi .n { font-family: var(--font-display); font-size:2.2rem; background:linear-gradient(135deg,var(--primary),var(--secondary)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+      /* HERO media-first */
+    .article-hero--media-first .a-media{ margin-bottom: 1.25rem; }
+    .media-immersive .a-pane{ position: relative; border-radius: 20px; overflow: hidden; border:1px solid var(--glass-border); background: var(--glass-bg); }
+    .media-immersive iframe,
+    .media-immersive img{ width:100%; aspect-ratio: 16/9; display:block; transform-origin:center; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+    .media-immersive .a-pane:hover img,
+    .media-immersive .a-pane:hover iframe{ transform: scale(1.01); }
+    .hero-title-block{ padding:.25rem 0 .25rem; }
+    .title-xxl{ font-family: var(--font-display); font-weight:700; line-height:1.05; font-size:clamp(2rem,4.5vw,4rem); letter-spacing:-.02em; margin:.3rem 0 .4rem; }
+    .title-xxl::after{ content:""; display:block; width:clamp(80px,22vw,220px); height:6px; border-radius:999px; background:linear-gradient(90deg,var(--primary),var(--secondary)); opacity:.95; margin-top:.6rem; }
+    .title-xxl .spark{ display:inline-block; width:.6em; height:.6em; border-radius:50%; background:linear-gradient(135deg,var(--primary),var(--secondary)); box-shadow:0 0 0 .35rem rgba(255,255,255,.06), 0 0 1.25rem .05rem var(--primary); vertical-align: middle; margin-left:.15em; }
+    .hero-title-block .title-legend{ opacity:.85; max-width: 65ch; }
+      /* Tabs: visibilité */
+    .a-tab{ position:absolute; left:-9999px; }
+    .a-panels .a-pane{ display:none; }
+    #m-video:checked ~ .a-panels #pane-video,
+    #m-image:checked ~ .a-panels #pane-image,
+    #m-notes:checked ~ .a-panels #pane-notes{ display:block; }
+
+    /* Embed responsive + compat Safari */
+    .embed{ position:relative; width:100%; }
+    .embed::before{ content:""; display:block; padding-top:56.25%; }
+    .embed > iframe, .embed > video{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+
+    /* Sécurité hover */
+    .a-glow{ pointer-events:none; }
+
+    
+  </style>
+
+  <!-- JSON-LD (CreativeWork + Breadcrumb) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Nom du projet",
+      "author": {"@type":"Person","name":"Tom Coudroy"},
+      "datePublished": "2025-01-01",
+      "image": ["https://exemple.com/cover-projet.jpg"],
+      "description": "Présentation détaillée du projet : contexte, objectifs, processus, résultats, livrables et enseignements clés."
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type":"ListItem","position":1,"name":"Accueil","item":"/index.html"},
+        {"@type":"ListItem","position":2,"name":"Projets","item":"/projets.html"},
+        {"@type":"ListItem","position":3,"name":"Nom du projet"}
+      ]
+    }
+  </script>
+</head>
+
+<body class="page-article" itemprop="mainEntityOfPage">
+  <!-- Barre de nav -->
+  <nav class="nav-glass" aria-label="Navigation principale">
+    <div class="nav-container">
+      <a class="logo" href="index.html" aria-label="Retour à l’accueil"><span class="logo-text">TC</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="experiences.html">Expériences</a></li>
+        <li><a href="etudes.html">Études</a></li>
+        <li><a class="active" href="projets.html">Projets</a></li>
+        <li><a class="nav-cta" href="contact.html">Contact</a></li>
+      </ul>
+      <button class="menu-toggle" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <!-- Barre de progression de lecture -->
+  <div class="a-progress" aria-hidden="true"><span></span></div>
+
+  <!-- Fil d’Ariane simple -->
+  <div class="container" style="padding-top:7rem">
+    <p style="opacity:.7"><a href="projets.html" style="color:inherit; text-underline-offset:3px;">← Tous les projets</a></p>
+  </div>
+
+  <!-- HERO SPLIT : Titre vertical + médias onglets -->
+  <header class="article-hero article-hero--media-first" role="banner">
+    <div class="container">
+      <!-- Média en premier, immersif -->
+      <section class="a-media media-immersive" aria-label="Média du projet">
+        <!-- radios -->
+        <input class="a-tab" type="radio" name="m-tabs" id="m-video" checked>
+        <input class="a-tab" type="radio" name="m-tabs" id="m-image">
+        <input class="a-tab" type="radio" name="m-tabs" id="m-notes">
+
+        <div class="a-tabbar" role="tablist" aria-label="Choisir un média">
+          <label for="m-video" role="tab" aria-controls="pane-video">Vidéo</label>
+          <label for="m-image" role="tab" aria-controls="pane-image">Image</label>
+        </div>
+
+        <div class="a-panels">
+          <figure id="pane-video" class="a-pane" role="tabpanel">
+            <div class="a-glow" aria-hidden="true"></div>
+            <div class="embed">
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/FLtJto1gLFg?rel=0&modestbranding=1"
+                title="Aperçu vidéo du projet"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+                loading="lazy"></iframe>
+            </div>
+            <noscript>
+              <p>La vidéo nécessite JavaScript. <a href="https://www.youtube.com/watch?v=FLtJto1gLFg" target="_blank" rel="noopener">Voir sur YouTube</a>.</p>
+            </noscript>
+            <figcaption>Mon Cv Vidéo</figcaption>
+          </figure>
+
+          <figure id="pane-image" class="a-pane" role="tabpanel">
+            <div class="a-glow" aria-hidden="true"></div>
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1600&auto=format&fit=crop" alt="Image clé / storyboard du projet" />
+            <figcaption>Storyboard / moodboard</figcaption>
+          </figure>
+
+      
+        </div>
+      </section>
+
+      <!-- Titre sous le média -->
+      <div class="hero-title-block" aria-labelledby="p-title">
+        <h1 id="p-title" class="title-xxl" itemprop="name">Mon CV Vidéo<span class="spark" aria-hidden="true"></span></h1>
+        <p class="title-legend">Phrase d’accroche en une ligne qui résume la promesse du projet.</p>
+        <div class="meta-badges" aria-label="Métadonnées du projet">
+          <span class="meta-badge" title="Rôle">Rôle : <strong>CV</strong></span>
+          <span class="meta-badge" title="Période">Période : <strong>2025</strong></span>
+          <span class="meta-badge" title="Terrain">Contexte : <strong>Postuler</strong></span>
+          <span class="meta-badge" title="Outils">Outils : <strong>Premiere Pro, Photoshop, After Effect</strong></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION ARTICLE : Sommaire + Corps -->
+  <main class="article-section article-free" role="main">
+    <div class="container">
+      <div class="article-content">
+        <div class="article-layout">
+          <!-- Table des matières -->
+          <nav class="glass-card toc" aria-label="Sommaire">
+            <h3>Sommaire</h3>
+            <ul>
+              <li><a href="#contexte">Contexte</a></li>
+              <li><a href="#objectifs">Objectifs</a></li>
+              <li><a href="#process">Process</a></li>
+              <li><a href="#resultats">Résultats</a></li>
+              <li><a href="#galerie">Galerie</a></li>
+              <li><a href="#livrables">Livrables & Liens</a></li>
+              <li><a href="#credits">Crédits & Suites</a></li>
+            </ul>
+          </nav>
+
+          <!-- Corps d’article -->
+          <article class="article-body" itemprop="articleBody">
+            <section id="contexte" aria-labelledby="h-contexte">
+              <h2 id="h-contexte">Contexte</h2>
+              <p><em>En une phrase</em> : quelle situation initiale ? quelles contraintes ? pour qui ?</p>
+              <p>Ex. « Festival X cherchait à moderniser sa communication vidéo pour attirer un public 18–25 ans, avec un budget limité et un délai de 6 semaines. »</p>
+            </section>
+
+            <section id="objectifs" aria-labelledby="h-objectifs">
+              <h2 id="h-objectifs">Objectifs</h2>
+              <ul>
+                <li>Objectif 1 (SMART)</li>
+                <li>Objectif 2 (ex. amélioration d’un indicateur)</li>
+                <li>Objectif 3 (ex. livrer un outil / doc)</li>
+              </ul>
+              <div class="kpis" aria-label="Indicateurs clés ciblés">
+                <div class="kpi"><div class="n">+30%</div><div>Vues qualifiées</div></div>
+                <div class="kpi"><div class="n">-25%</div><div>Coût par vue</div></div>
+                <div class="kpi"><div class="n">2 sem.</div><div>Time‑to‑market</div></div>
+              </div>
+            </section>
+
+            <section id="process" aria-labelledby="h-process">
+              <h2 id="h-process">Process</h2>
+              <h3>1) Recherche & cadrage</h3>
+              <p>Personae, inspirations, jalons, risques.</p>
+              <h3>2) Production</h3>
+              <p>Storyboard, tournage, montage, sous‑titres, itérations.</p>
+              <h3>3) Diffusion & mesure</h3>
+              <p>Canaux, calendrier, A/B tests, suivi des métriques.</p>
+              <blockquote>« Le montage n’explique pas, il <strong>oriente</strong> : chaque plan sert une décision. »</blockquote>
+            </section>
+
+            <section id="resultats" aria-labelledby="h-resultats">
+              <h2 id="h-resultats">Résultats</h2>
+              <p>Résultats chiffrés, delta vs. base, ce qui a le plus contribué.</p>
+              <div class="stats-grid">
+                <div class="stat-item"><div class="stat-number">120k</div><div class="stat-label">Vues organiques</div></div>
+                <div class="stat-item"><div class="stat-number">4.8★</div><div class="stat-label">Sondage post-campagne</div></div>
+                <div class="stat-item"><div class="stat-number">+3</div><div class="stat-label">Partenariats obtenus</div></div>
+              </div>
+              <p><strong>Leçon clé :</strong> une intro de 3–5 s avec promesse claire ↑ rétention.</p>
+            </section>
+
+            <section id="galerie" aria-labelledby="h-galerie">
+              <h2 id="h-galerie">Galerie</h2>
+              <div class="project-gallery" role="list">
+                <figure class="gallery-item" role="listitem">
+                  <img src="https://images.unsplash.com/photo-1526948128573-703ee1aeb6fa?q=80&w=1200&auto=format&fit=crop" alt="Plan 1 / making-of"/>
+                </figure>
+                <figure class="gallery-item" role="listitem">
+                  <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1200&auto=format&fit=crop" alt="Plan 2 / montage"/>
+                </figure>
+                <figure class="gallery-item" role="listitem">
+                  <img src="https://images.unsplash.com/photo-1535016120720-40c646be5580?q=80&w=1200&auto=format&fit=crop" alt="Plan 3 / diffusion"/>
+                </figure>
+              </div>
+            </section>
+
+            <section id="livrables" aria-labelledby="h-livrables">
+              <h2 id="h-livrables">Livrables & Liens</h2>
+              <ul>
+                <li>Vidéo finale (YouTube / Drive)</li>
+                <li>Storyboard PDF</li>
+                <li>Plan de diffusion</li>
+                <li>Fichiers sources (sur demande)</li>
+              </ul>
+              <div class="hero-buttons" style="margin-top:1rem">
+                <a class="btn-primary" href="#" target="_blank" rel="noopener">Voir la vidéo</a>
+                <a class="btn-secondary" href="#" target="_blank" rel="noopener">Télécharger le storyboard</a>
+              </div>
+            </section>
+
+            <section id="credits" aria-labelledby="h-credits">
+              <h2 id="h-credits">Crédits & Suites</h2>
+              <p>Remercier l’équipe et préciser les suites/itérations prévues.</p>
+              <p>Contact : <a href="contact.html">me contacter</a> pour détails ou collaboration.</p>
+
+              <!-- Pager projets -->
+              <div class="pager" aria-label="Navigation projet">
+                <a href="#">← Projet précédent</a>
+                <a href="#">Projet suivant →</a>
+              </div>
+            </section>
+          </article>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Pied de page -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-left">
+          <div class="footer-logo"><span class="logo-text">TC</span></div>
+          <p class="footer-description">Formé en administration & communication des activités culturelles.</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-column">
+            <h4>Navigation</h4>
+            <ul>
+              <li><a href="index.html">Accueil</a></li>
+              <li><a href="experiences.html">Expériences</a></li>
+              <li><a href="etudes.html">Études</a></li>
+              <li><a href="projets.html">Projets</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h4>Social</h4>
+            <ul class="social-links">
+              <li><a href="https://linkedin.com" target="_blank" class="social-link" rel="noopener">LinkedIn</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2025 Tom Coudroy. Tous droits réservés.</p></div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Progression de lecture
+    (function(){
+      const bar = document.querySelector('.a-progress > span');
+      const onScroll = () => {
+        const h = document.documentElement; 
+        const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight);
+        bar.style.transform = `scaleX(${Math.max(0, Math.min(1, scrolled))})`;
+      };
+      document.addEventListener('scroll', onScroll, {passive:true});
+      onScroll();
+    })();
+
+    // Surbrillance de la TOC
+    (function(){
+      const links = Array.from(document.querySelectorAll('.toc a'));
+      const map = new Map(links.map(a => [a.getAttribute('href'), a]));
+      const io = new IntersectionObserver((entries)=>{
+        entries.forEach(entry=>{
+          const id = '#' + entry.target.id;
+          const a = map.get(id);
+          if(!a) return;
+          if(entry.isIntersecting) {
+            links.forEach(l=>l.removeAttribute('aria-current'));
+            a.setAttribute('aria-current','true');
+          }
+        });
+      }, { rootMargin: '-40% 0% -55% 0%', threshold: 0 });
+      document.querySelectorAll('.article-body section[id]').forEach(sec=>io.observe(sec));
+    })();
+  </script>
+</body>
+</html>
