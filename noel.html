@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ma liste de Noël 🎄</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Polices -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #b01928;
+      --dark-red: #5b0a12;
+      --green: #1f5c3a;
+      --gold: #f8d28a;
+      --paper: #fdf5e6;
+      --paper-lines: #f7ecdd;
+      --ink: #3a2a1d;
+      --ink-muted: #7a6453;
+      --shadow-soft: 0 20px 45px rgba(0, 0, 0, 0.55);
+      --radius-card: 18px;
+      --transition-fast: 0.18s ease-out;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      font-family: "Nunito", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at top, rgba(255, 255, 255, 0.06), transparent 55%),
+        radial-gradient(circle at 10% 90%, rgba(255, 255, 255, 0.05), transparent 55%),
+        linear-gradient(135deg, #2d0b13, #05140f 60%);
+      color: var(--ink);
+      padding: 24px 12px 32px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 900px;
+      background: var(--paper);
+      border-radius: 26px;
+      box-shadow: var(--shadow-soft);
+      border: 3px solid rgba(165, 42, 42, 0.6);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page::before,
+    .page::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+    }
+
+    .page::before {
+      border: 14px solid transparent;
+      border-image: repeating-linear-gradient(
+          45deg,
+          #c62828 0 16px,
+          #c62828 16px 24px,
+          #2e7d32 24px 40px,
+          #2e7d32 40px 48px
+        ) 14;
+      opacity: 0.75;
+    }
+
+    .page::after {
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 21px,
+        rgba(205, 178, 141, 0.4) 22px
+      );
+      mix-blend-mode: multiply;
+      opacity: 0.6;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      padding: 20px 26px 24px;
+    }
+
+    /* flocons très légers */
+    .snow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -5%;
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.9);
+      text-shadow: 0 0 4px rgba(255, 255, 255, 0.5);
+      animation-name: snow-fall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    @keyframes snow-fall {
+      0% {
+        transform: translate3d(0, -10%, 0);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      100% {
+        transform: translate3d(0, 110vh, 0);
+        opacity: 0;
+      }
+    }
+
+    /* en-tête */
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border-bottom: 2px dashed rgba(139, 69, 19, 0.4);
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+    }
+
+    .badge-year {
+      width: 64px;
+      height: 64px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 15%, #ffe7b5 0%, #f1b24a 38%, #b01928 100%);
+      box-shadow: 0 0 14px rgba(248, 210, 138, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fffaf0;
+      font-weight: 700;
+      font-size: 14px;
+      border: 3px solid #fff8e1;
+    }
+
+    .header-text {
+      flex: 1;
+    }
+
+    .header-title {
+      font-family: "Great Vibes", cursive;
+      font-size: 32px;
+      color: var(--dark-red);
+      margin-bottom: 2px;
+    }
+
+    .header-sub {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .header-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .countdown-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--green), #16412a);
+      color: #fffbe9;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .countdown-pill span {
+      font-weight: 700;
+    }
+
+    .parent-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px dashed rgba(139, 69, 19, 0.6);
+      background: rgba(255, 255, 255, 0.7);
+      color: var(--dark-red);
+      cursor: pointer;
+    }
+
+    .parent-toggle input {
+      accent-color: var(--green);
+      cursor: pointer;
+    }
+
+    body.parents-mode .parent-toggle {
+      background: rgba(230, 255, 241, 0.95);
+      border-style: solid;
+      border-color: var(--green);
+      color: #153a28;
+      font-weight: 600;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      font-size: 12px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--dark-red);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(176, 25, 40, 0.3);
+      background: rgba(255, 255, 255, 0.8);
+      transition: background var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    nav a:hover {
+      background: #ffe2d4;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(176, 25, 40, 0.25);
+    }
+
+    /* sections */
+
+    section {
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 17px;
+      color: var(--dark-red);
+      margin-bottom: 6px;
+    }
+
+    .section-title span.icon {
+      font-size: 20px;
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    /* lettre intro */
+
+    .letter {
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: var(--radius-card);
+      border: 1px solid rgba(139, 69, 19, 0.35);
+      padding: 14px 16px 14px;
+      font-size: 13px;
+      line-height: 1.6;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .letter::before {
+      content: "✉️";
+      position: absolute;
+      right: 12px;
+      top: 10px;
+      font-size: 22px;
+      opacity: 0.4;
+    }
+
+    .letter p + p {
+      margin-top: 6px;
+    }
+
+    .letter strong {
+      color: var(--dark-red);
+    }
+
+    /* boutons d'action */
+
+    .hero-actions {
+      margin-top: 10px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-main {
+      border-radius: 999px;
+      border: none;
+      padding: 6px 14px;
+      background: linear-gradient(135deg, #c62828, #f7b733);
+      color: #300305;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.35);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast);
+    }
+
+    .btn-main:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 18px rgba(0, 0, 0, 0.45);
+      filter: brightness(1.05);
+    }
+
+    .btn-ghost {
+      border-radius: 999px;
+      border: 1px dashed rgba(176, 25, 40, 0.6);
+      padding: 5px 12px;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--dark-red);
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .btn-ghost:hover {
+      background: #ffe7de;
+      transform: translateY(-1px);
+    }
+
+    /* filtres cadeaux */
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px dashed rgba(139, 69, 19, 0.4);
+      margin-bottom: 10px;
+      font-size: 12px;
+      align-items: center;
+    }
+
+    .filters-label {
+      font-weight: 600;
+      color: var(--dark-red);
+    }
+
+    .filter-select {
+      border-radius: 999px;
+      border: 1px solid rgba(139, 69, 19, 0.4);
+      background: #fffdfa;
+      padding: 3px 8px;
+      font-size: 12px;
+      outline: none;
+      min-width: 120px;
+    }
+
+    .filters-count {
+      margin-left: auto;
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    /* cartes cadeaux */
+
+    .gift-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .gift-card {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: var(--radius-card);
+      border: 1px solid rgba(139, 69, 19, 0.35);
+      padding: 10px 12px 9px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gift-card::before {
+      content: "🎁";
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      opacity: 0.18;
+      font-size: 20px;
+    }
+
+    .gift-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.22);
+      border-color: rgba(176, 25, 40, 0.7);
+    }
+
+    .gift-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .gift-title-block {
+      max-width: 70%;
+    }
+
+    .gift-name {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--dark-red);
+    }
+
+    .gift-category {
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .gift-pill {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      border: 1px solid rgba(176, 25, 40, 0.7);
+      background: rgba(255, 234, 230, 0.9);
+      color: var(--dark-red);
+    }
+
+    .gift-pill.priority-top {
+      border-color: var(--green);
+      background: rgba(222, 255, 232, 0.95);
+      color: #18452c;
+    }
+
+    .gift-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+
+    .gift-price {
+      font-weight: 700;
+      color: var(--dark-red);
+    }
+
+    .gift-range {
+      color: var(--ink-muted);
+      font-size: 11px;
+    }
+
+    .gift-status-badge {
+      margin-left: auto;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(250, 250, 250, 0.9);
+      border: 1px solid rgba(139, 69, 19, 0.2);
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--ink-muted);
+    }
+
+    .gift-status-badge span.dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #f0c27a;
+    }
+
+    .gift-reason {
+      font-size: 12px;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .gift-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      gap: 8px;
+    }
+
+    .gift-link {
+      text-decoration: none;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #fff7eb;
+      border: 1px solid rgba(176, 25, 40, 0.6);
+      color: var(--dark-red);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .gift-link:hover {
+      background: #ffeadb;
+      transform: translateY(-1px);
+    }
+
+    .gift-meta-small {
+      color: var(--ink-muted);
+      text-align: right;
+    }
+
+    .gift-meta-small span {
+      font-weight: 600;
+      color: var(--dark-red);
+    }
+
+    /* zone parents */
+
+    .parent-zone {
+      margin-top: 6px;
+      border-radius: 12px;
+      border: 1px dashed rgba(139, 69, 19, 0.5);
+      background: #fffaf3;
+      padding: 6px 8px 7px;
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    body.parents-mode .parent-zone {
+      display: flex;
+    }
+
+    .parent-zone strong {
+      color: var(--dark-red);
+    }
+
+    .parent-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .parent-select,
+    .parent-note {
+      border-radius: 8px;
+      border: 1px solid rgba(139, 69, 19, 0.4);
+      background: #fffdfa;
+      color: var(--ink);
+      font-size: 11px;
+      padding: 4px 6px;
+      outline: none;
+    }
+
+    .parent-select {
+      min-width: 150px;
+      height: 28px;
+    }
+
+    .parent-note {
+      width: 100%;
+      min-height: 38px;
+      resize: vertical;
+    }
+
+    .parent-hint {
+      font-size: 10px;
+      opacity: 0.7;
+    }
+
+    /* moments ensemble */
+
+    .moment-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .moment-card {
+      border-radius: var(--radius-card);
+      border: 1px dashed rgba(31, 92, 58, 0.7);
+      background: linear-gradient(135deg, rgba(222, 255, 232, 0.96), rgba(243, 255, 248, 0.98));
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+
+    .moment-title {
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 3px;
+    }
+
+    .moment-desc {
+      color: var(--ink-muted);
+    }
+
+    /* résumé */
+
+    .summary {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: var(--radius-card);
+      border: 1px solid rgba(139, 69, 19, 0.4);
+      padding: 9px 11px;
+      font-size: 12px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.2fr);
+      gap: 10px;
+    }
+
+    .summary-main {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 600;
+      color: var(--dark-red);
+    }
+
+    .summary-line span {
+      font-weight: 700;
+    }
+
+    .summary-note {
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .summary-breakdown {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px;
+      font-size: 11px;
+    }
+
+    .summary-pill {
+      border-radius: 10px;
+      border: 1px solid rgba(139, 69, 19, 0.3);
+      background: #fffaf3;
+      padding: 5px 6px;
+    }
+
+    .summary-pill label {
+      display: block;
+      color: var(--ink-muted);
+    }
+
+    .summary-pill span {
+      font-weight: 700;
+      color: var(--dark-red);
+    }
+
+    /* carte lettre Père Noël & merci */
+
+    .surprise {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr);
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .surprise-text {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .surprise-text strong {
+      color: var(--dark-red);
+    }
+
+    .surprise-card {
+      perspective: 1000px;
+    }
+
+    .surprise-inner {
+      position: relative;
+      border-radius: var(--radius-card);
+      border: 2px solid rgba(176, 25, 40, 0.7);
+      min-height: 210px; /* plus grand espace pour la lettre */
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.7s ease;
+      background: #fffdfa;
+    }
+
+    .surprise-inner.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .surprise-face {
+      position: absolute;
+      inset: 0;
+      padding: 14px 16px;
+      backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .surprise-face.front {
+      background: repeating-linear-gradient(
+          -45deg,
+          rgba(176, 25, 40, 0.12) 0 10px,
+          transparent 10px 20px
+        ),
+        #fffdfa;
+    }
+
+    .surprise-face.back {
+      transform: rotateY(180deg);
+      background: #fffdfa;
+    }
+
+    .surprise-title {
+      font-family: "Great Vibes", cursive;
+      font-size: 22px;
+      color: var(--dark-red);
+    }
+
+    .surprise-body {
+      font-size: 10px;
+      color: var(--ink-muted);
+      line-height: 1.7;
+      text-align: left;
+      max-width: 100%;
+      margin: 0 auto;
+      white-space: pre-line; /* pour pouvoir faire des sauts de ligne dans la lettre */
+    }
+
+    .thanks {
+      border-top: 2px dashed rgba(139, 69, 19, 0.4);
+      padding-top: 10px;
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+
+    .thanks-text {
+      max-width: 430px;
+      color: var(--ink-muted);
+    }
+
+    .thanks-text strong {
+      color: var(--dark-red);
+    }
+
+    .thanks-sign {
+      text-align: right;
+      font-family: "Great Vibes", cursive;
+      font-size: 20px;
+      color: var(--dark-red);
+    }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      font-size: 10px;
+      padding-top: 4px;
+      margin-top: 6px;
+      border-top: 1px solid rgba(139, 69, 19, 0.3);
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    /* responsive */
+
+    @media (max-width: 768px) {
+      body {
+        padding: 16px 8px 22px;
+      }
+      .content {
+        padding: 16px 14px 18px;
+      }
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .header-right {
+        align-items: flex-start;
+      }
+      .summary {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .surprise {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- neige -->
+  <div class="snow-layer" id="snowLayer"></div>
+
+  <div class="page">
+    <div class="content">
+      <header>
+        <div class="badge-year">
+          Noël<br>2025
+        </div>
+        <div class="header-text">
+          <div class="header-title">Ma liste de Noël</div>
+          <div class="header-sub">Une petite page rien que pour vous, comme une lettre au Père Noël ✨</div>
+        </div>
+        <div class="header-right">
+          <div class="countdown-pill">
+            <span id="countdownValue">J-?</span> avant Noël
+          </div>
+          <label class="parent-toggle">
+            <input type="checkbox" id="parentModeToggle">
+            <span>Mode Père Noël</span>
+          </label>
+          <!-- Bouton musique + audio -->
+          <button class="btn-ghost" id="toggleMusic">
+            🎵 Lancer la musique de Noël
+          </button>
+          <audio id="noelAudio" loop>
+            <!-- Mets ici ton propre fichier de musique de Noël dans le même dossier -->
+            <!-- Par exemple : <source src="musique-noel.mp3" type="audio/mpeg"> -->
+            <source src="Tino.mp3" type="audio/mpeg">
+            Votre navigateur ne supporte pas l'audio.
+          </audio>
+        </div>
+      </header>
+
+      <nav>
+        <a href="#giftsSection">🎁 Cadeaux</a>
+        <a href="#momentsSection">💚 Moments</a>
+        <a href="#summarySection">📊 Budget</a>
+        <a href="#surpriseSection">🎅 Lettre au Père Noël</a>
+      </nav>
+
+      <!-- Lettre intro -->
+      <section id="intro">
+        <div class="section-title">
+          <span class="icon">✍️</span>
+          Petite lettre pour le barbu
+        </div>
+        <div class="letter">
+          <p>
+            Cher Père Noël,
+          </p>
+          <p>
+            J’ai préparé cette page comme une vraie <strong>liste de Noël</strong> : quelques idées de cadeaux,
+            des moments que j’aimerais partager avec vous, et un petit récap de tout ça pour que ce soit simple à lire.
+          </p>
+          <p>
+            Vous n’êtes évidemment pas obligés de tout prendre, même si le maximum serait le mieux ! 🎄
+          </p>
+
+          <div class="hero-actions">
+            <button class="btn-main" id="scrollToGifts">
+              Voir directement la liste de cadeaux
+              <span>↓</span>
+            </button>
+            <button class="btn-ghost" id="scrollToMoments">
+              Cadeaux immatériels
+              <span>💚</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Liste des cadeaux -->
+      <section id="giftsSection">
+        <div class="section-title">
+          <span class="icon">🎄</span>
+          Ma liste de cadeaux
+        </div>
+        <p class="section-sub">
+          Chaque idée a une petite explication, un prix indicatif et un lien pour voir le cadeau plus en détail.
+        </p>
+
+        <div class="filters">
+          <span class="filters-label">Filtrer :</span>
+          <select class="filter-select" id="filterPriority">
+            <option value="all">Toutes les priorités</option>
+            <option value="top">Top à privilégier</option>
+            <option value="medium">Ça me ferait plaisir</option>
+            <option value="bonus">Bonus / optionnel</option>
+          </select>
+          <select class="filter-select" id="filterCategory">
+            <option value="all">Toutes les catégories</option>
+          </select>
+          <select class="filter-select" id="filterPrice">
+            <option value="all">Tous les budgets</option>
+            <option value="small">Petit budget (- 50 €)</option>
+            <option value="medium">Budget moyen (50–150 €)</option>
+            <option value="high">Plus gros cadeau (+ 150 €)</option>
+          </select>
+          <div class="filters-count">
+            <span id="filteredCount">0</span> / <span id="totalCount">0</span> cadeaux affichés
+          </div>
+        </div>
+
+        <div class="gift-list" id="giftList"></div>
+      </section>
+
+      <!-- Moments ensemble -->
+      <section id="momentsSection">
+        <div class="section-title">
+          <span class="icon">💚</span>
+          Moments que j’aimerais partager avec vous pour Noël !
+        </div>
+        <p class="section-sub">
+          Parce que Noël, ce n’est pas seulement des cadeaux. Ce sont surtout des souvenirs, des petites traditions et du
+          temps ensemble.
+        </p>
+        <div class="moment-list" id="momentsList"></div>
+      </section>
+
+
+      <!-- Lettre au Père Noël -->
+    <section id="surpriseSection">
+  <div class="section-title">
+    <span class="icon">🎅</span>
+    Ma lettre au Père Noël
+  </div>
+
+  <div class="surprise">
+    <div class="surprise-card">
+      <div class="surprise-inner" id="surpriseCard">
+        <div class="surprise-face front">
+          <div class="surprise-title">Ma lettre au Père Noël</div>
+          <div class="surprise-body" style="text-align:center;">
+            Cliquer sur la carte pour afficher la lettre complète ✨
+          </div>
+        </div>
+        <div class="surprise-face back">
+          <div class="surprise-title">Ma lettre au Père Noël</div>
+          <div class="surprise-body" id="lettrePereNoel">Cher Père Noël,
+Cette année, j’ai surtout envie de passer de beaux moments avec ma famille et de garder de toujours plus de jolis souvenirs. Les cadeaux que j’ai mis sur la liste sont des idées qui me feraient vraiment plaisir, mais ce qui compte le plus pour moi c’est les repas ensembles, les rires, les casses-burnes et tout ce qu’on ne peut pas emballer dans du papier cadeau.
+Merci pour toutes les petites joies que tu as déjà apportées dans les années passées, et pour celles qui arrivent encore.
+PS : J'ai été bien plus sage que d'autres cette année...
+Bien à toi,
+Tom
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="thanks">
+    <p class="thanks-text">
+      <strong>Merci d’avoir pris le temps de lire tout ça.</strong> J’espère que cette petite liste rend
+      les choses plus simples et qu’elle met un peu d’ambiance de Noël contrairement à d'autres... 🎄
+    </p>
+    <div class="thanks-sign">
+      Avec beaucoup d’amour,<br>
+      <span id="signatureName">Tom</span>
+    </div>
+  </div>
+</section>
+
+
+      <footer>
+        Page faite maison juste pour vous 💫 (les notes du mode Père Noël restent seulement sur cet appareil)
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    // ===========================
+    // Données (à personnaliser)
+    // ===========================
+
+    const gifts = [
+      {
+        id: "barre-son",
+        name: "Barre de son Bose Solo II",
+        category: "High-Tech",
+        price: 149,
+        priority: "top",
+        reason:
+          "Pour améliorer le son de la télé et faire une enceinte plus accessible dans le salon.",
+        link: "https://www.boulanger.com/ref/1205837?store=&&at_medium=sl&at_campaign=[pla_css_keyade]&at_platform=google&at_campaign_group=1507772634&gclsrc=aw.ds&gad_source=1&gad_campaignid=1507772634&gbraid=0AAAAADoovCJYgRB_j_5v7hxLPYvtIfMjJ&gclid=Cj0KCQiA9OnJBhD-ARIsAPV51xM8-ftBHvdNWELt_8g2FdmrQP6mPVDdvtTl-FAV-IyHPszACj-nkXcaAkNDEALw_wcB",
+      },
+      {
+        id: "play-plus",
+        name: "Abonnement PS+",
+        category: "Jeux-Vidéos",
+        price: 150,
+        priority: "medium",
+        reason:
+          "Le Netflix du jeu-vidéo, je me suis rendu compte que cet abonnement était parfait pour moi pour découvrir plusieurs nouveaux jeux à l'année sans dépenser de l'argent dans ces jeux.",
+        link: "https://www.fnac.com/a20567172/Code-de-telechargement-Sony-Playstation-Store-pour-Porte-Monnaie-virtuel-150-Euro-Code-de-telechargement-PlayStation/w-4",
+      },
+      {
+        id: "costume-mariage",
+        name: "Un joli costume",
+        category: "Vêtements",
+        price: 300,
+        priority: "top",
+        reason:
+          "Ça y est, je deviens grand. Cette année Mathilde me traine à un mariage. Il est donc nécessaire d'avoir un costume ! De toute façon même pour les entretiens ça peut être sympa ! J'ai aucune idée du prix exact.",
+        link: "https://googlethatforyou.com?q=Comment%20ne%20pas%20ressembler%20%C3%A0%20un%20pingouin%20avec%20un%20costume",
+      },
+      {
+        id: "porte-carte",
+        name: "Porte-cartes Magsafe",
+        category: "Accessoires",
+        price: 45,
+        priority: "medium",
+        reason:
+          "Pour enfin sortir avec mes cartes, je n'ai jamais ma carte d'identité, ni mon permis, ni ma carte bancaire...",
+        link: "https://www.apple.com/fr/shop/product/hqza2zm/a/support-porte-cartes-magnétique-de-satechi-compatible-magsafe-noir?fnode=c5831772ff8e98a5b45ac7c9b4f0e0ac8218706f84d408af28081d30ad809a614f8a365c20b3701c2b68fa5d654939543509443c149d94565e5e0670c548b94296c41ce0a3079ec6dfbb26a58faad5ed3605934a66c0aa599af3e917a788f2f3e6d485755c00f320a4ab9eabc7f591be&fs=f%3Diphone14%26fh%3D12b2bf%252B281ecc",
+      },
+      {
+        id: "coque-telephone",
+        name: "Coque de téléphone",
+        category: "Accessoires",
+        price: 47,
+        priority: "top",
+        reason:
+          "Attention ! Il faut bien prendre la Clear Case MAGSAFE pour iPhone 14 ! ",
+        link: "https://rhinoshield.fr/products/clear/buy?identification=clear&device=iphone-14&product_line=67&spec=O7&_gl=1*11ukr4v*_gcl_au*NzE4ODE0MDgxLjE3NjU0NzEzNzQ.*_ga*MTA5MTYwNjM4OS4xNzY1NDcxMzcx*_ga_E38Z8GYK58*czE3NjU0NzEzNzAkbzEkZzEkdDE3NjU0NzE0NTckajM5JGwwJGg3NTgzMzQ2NTA.*_fplc*cHZKcXFjM2R3RDBpbG5uUjMlMkZ0a2dPRWpJWk5tSTliR2kzWTZhWXdqSjNBMEdZUUR6WFpHZ3JqQk80REVKUkNsTkx1UUJOYVo0WWZ4TGpIa2dyb2NyNHBCb0xhYjhGTDdsVGJpeUtRTlgyenBzTHVDcGQzSjRQMW8zMlNhTkElM0QlM0Q.",
+      },
+      {
+        id: "batterie-téléphone",
+        name: "Batterie externe pour le téléphone",
+        category: "High-Tech",
+        price: 40,
+        priority: "bonus",
+        reason:
+          "Se retrouver à des endroits dans batterie c'est dur, comme dans les Ouigo où il n'y a pas de prises...",
+        link: "https://fr.ugreen.com/collections/power-bank/products/25919",
+      },
+    ];
+
+    const moments = [
+      {
+        title: "Foie gras, saumon et tout le tralala",
+        description:
+          "J'aimerais me régaler lors de ce Noël !",
+      },
+      {
+        title: "Une famille aimante",
+        description:
+          "J'aimerais que ma famille soit aimante toute l'année mais surtout pour le soir de Noël !",
+      },
+      {
+        title: "Des fainéants qui bossent un peu",
+        description:
+          "J'aimerais que ma famille travaille un peu plus cette année que l'année dernière.",
+      },
+    ];
+
+    // ===========================
+    // Utilitaires
+    // ===========================
+
+    function getPriceRangeTag(price) {
+      if (price < 50) return "small";
+      if (price <= 150) return "medium";
+      return "high";
+    }
+
+    function formatPrice(price) {
+      return price.toFixed(0) + " €";
+    }
+
+    function computeSummary() {
+      const total = gifts.reduce((sum, g) => sum + g.price, 0);
+      const topCount = gifts.filter((g) => g.priority === "top").length;
+      const mediumCount = gifts.filter((g) => g.priority === "medium").length;
+      const bonusCount = gifts.filter((g) => g.priority === "bonus").length;
+
+      const light = gifts.filter((g) => getPriceRangeTag(g.price) === "small").length;
+      const middle = gifts.filter((g) => getPriceRangeTag(g.price) === "medium").length;
+      const high = gifts.filter((g) => getPriceRangeTag(g.price) === "high").length;
+
+      return { total, topCount, mediumCount, bonusCount, light, middle, high };
+    }
+
+    // ===========================
+    // LocalStorage (mode parents)
+    // ===========================
+
+    const PARENT_STATE_KEY = "noelParentState2025_v2";
+
+    function loadParentState() {
+      try {
+        const raw = localStorage.getItem(PARENT_STATE_KEY);
+        if (!raw) return {};
+        return JSON.parse(raw);
+      } catch {
+        return {};
+      }
+    }
+
+    function saveParentState(state) {
+      localStorage.setItem(PARENT_STATE_KEY, JSON.stringify(state));
+    }
+
+    const parentState = loadParentState();
+
+    function statusTextFromParentState(giftId) {
+      const state = parentState[giftId];
+      if (!state || !state.status || state.status === "none") {
+        return {
+          label: "Pas encore acheté",
+          dotColor: "#f0c27a",
+        };
+      }
+      if (state.status === "thinking") {
+        return {
+          label: "En réflexion",
+          dotColor: "#4fc3f7",
+        };
+      }
+      if (state.status === "bought") {
+        return {
+          label: "Déjà prévu / acheté",
+          dotColor: "#81c784",
+        };
+      }
+      return {
+        label: "Pas encore acheté",
+        dotColor: "#f0c27a",
+      };
+    }
+
+    // ===========================
+    // Rendu
+    // ===========================
+
+    function buildCategoryOptions() {
+      const select = document.getElementById("filterCategory");
+      const categories = Array.from(new Set(gifts.map((g) => g.category))).sort();
+      categories.forEach((cat) => {
+        const opt = document.createElement("option");
+        opt.value = cat;
+        opt.textContent = cat;
+        select.appendChild(opt);
+      });
+    }
+
+    function renderGifts() {
+      const listEl = document.getElementById("giftList");
+      const filterPriority = document.getElementById("filterPriority").value;
+      const filterCategory = document.getElementById("filterCategory").value;
+      const filterPrice = document.getElementById("filterPrice").value;
+
+      const filtered = gifts.filter((g) => {
+        if (filterPriority !== "all" && g.priority !== filterPriority) return false;
+        if (filterCategory !== "all" && g.category !== filterCategory) return false;
+        if (filterPrice !== "all") {
+          const tag = getPriceRangeTag(g.price);
+          if (tag !== filterPrice) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("filteredCount").textContent = filtered.length;
+      document.getElementById("totalCount").textContent = gifts.length;
+
+      listEl.innerHTML = "";
+
+      filtered.forEach((gift) => {
+        const card = document.createElement("article");
+        card.className = "gift-card";
+        card.dataset.id = gift.id;
+
+        const parentInfo = statusTextFromParentState(gift.id);
+
+        const priorityLabel =
+          gift.priority === "top"
+            ? "Top à privilégier"
+            : gift.priority === "medium"
+            ? "Ça me ferait plaisir"
+            : "Idée bonus";
+
+        const priceRange = getPriceRangeTag(gift.price);
+        const priceHint =
+          priceRange === "small"
+            ? "Petit budget"
+            : priceRange === "medium"
+            ? "Budget moyen"
+            : "Plus gros budget";
+
+        card.innerHTML = `
+          <div class="gift-header">
+            <div class="gift-title-block">
+              <div class="gift-name">${gift.name}</div>
+              <div class="gift-category">${gift.category}</div>
+            </div>
+            <div class="gift-pill ${gift.priority === "top" ? "priority-top" : ""}">
+              ${priorityLabel}
+            </div>
+          </div>
+          <div class="gift-line">
+            <span class="gift-price">${formatPrice(gift.price)}</span>
+            <span class="gift-range">(${priceHint})</span>
+            <div class="gift-status-badge">
+              <span class="dot" style="background:${parentInfo.dotColor};"></span>
+              <span class="gift-status-text">${parentInfo.label}</span>
+            </div>
+          </div>
+          <p class="gift-reason">${gift.reason}</p>
+          <div class="gift-footer">
+            <a class="gift-link" href="${gift.link}" target="_blank" rel="noopener">
+              Voir le cadeau <span>↗</span>
+            </a>
+            <div class="gift-meta-small">
+              Priorité : <span>${priorityLabel}</span>
+            </div>
+          </div>
+          <div class="parent-zone">
+            <strong>Espace parents</strong>
+            <div class="parent-row">
+              <label>
+                Statut :
+                <select class="parent-select">
+                  <option value="none">Pas encore décidé</option>
+                  <option value="thinking">On y réfléchit</option>
+                  <option value="bought">Déjà prévu / acheté</option>
+                </select>
+              </label>
+            </div>
+            <div class="parent-row">
+              <textarea class="parent-note" placeholder="Vos petites notes (par ex. : à acheter en promo, déjà vu en magasin, etc.)"></textarea>
+            </div>
+            <div class="parent-hint">
+              Ces informations restent seulement sur cet appareil (stockées dans le navigateur).
+            </div>
+          </div>
+        `;
+
+        listEl.appendChild(card);
+      });
+
+      attachParentZoneHandlers();
+    }
+
+    function attachParentZoneHandlers() {
+      const cards = document.querySelectorAll(".gift-card");
+      cards.forEach((card) => {
+        const id = card.dataset.id;
+        const select = card.querySelector(".parent-select");
+        const note = card.querySelector(".parent-note");
+        const statusBadgeText = card.querySelector(".gift-status-text");
+        const dot = card.querySelector(".gift-status-badge .dot");
+
+        const state = parentState[id] || { status: "none", note: "" };
+        if (select) select.value = state.status || "none";
+        if (note) note.value = state.note || "";
+
+        function updateBadge() {
+          const info = statusTextFromParentState(id);
+          if (statusBadgeText) statusBadgeText.textContent = info.label;
+          if (dot) dot.style.background = info.dotColor;
+        }
+
+        if (select) {
+          select.addEventListener("change", () => {
+            parentState[id] = parentState[id] || {};
+            parentState[id].status = select.value;
+            saveParentState(parentState);
+            updateBadge();
+          });
+        }
+
+        if (note) {
+          note.addEventListener("input", () => {
+            parentState[id] = parentState[id] || {};
+            parentState[id].note = note.value;
+            saveParentState(parentState);
+          });
+        }
+
+        updateBadge();
+      });
+    }
+
+    function renderMoments() {
+      const list = document.getElementById("momentsList");
+      list.innerHTML = "";
+      moments.forEach((m) => {
+        const card = document.createElement("article");
+        card.className = "moment-card";
+        card.innerHTML = `
+          <div class="moment-title">${m.title}</div>
+          <div class="moment-desc">${m.description}</div>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    function updateSummary() {
+  // Si la section budget n'existe pas dans le HTML, on ne fait rien
+  const budgetEl = document.getElementById("summaryBudget");
+  const topEl = document.getElementById("summaryTopCount");
+  const medEl = document.getElementById("summaryMediumCount");
+  const bonusEl = document.getElementById("summaryBonusCount");
+  const rangesEl = document.getElementById("summaryRanges");
+
+  if (!budgetEl || !topEl || !medEl || !bonusEl || !rangesEl) {
+    return; // on sort proprement, pas d'erreur
+  }
+
+  const summary = computeSummary();
+
+  budgetEl.textContent = formatPrice(summary.total);
+  topEl.textContent = summary.topCount + " idée(s)";
+  medEl.textContent = summary.mediumCount + " idée(s)";
+  bonusEl.textContent = summary.bonusCount + " idée(s)";
+
+  rangesEl.textContent =
+    "Cadeaux par gamme : " +
+    summary.light +
+    " petit(s) budget(s), " +
+    summary.middle +
+    " budget(s) moyen(s), " +
+    summary.high +
+    " plus gros cadeaux.";
+}
+
+
+    // ===========================
+    // Compte à rebours
+    // ===========================
+
+    function updateCountdown() {
+      const now = new Date();
+      const year = now.getMonth() === 11 && now.getDate() > 25 ? now.getFullYear() + 1 : now.getFullYear();
+      const christmas = new Date(year, 11, 25);
+      const diffMs = christmas - now;
+      const diffDays = Math.max(0, Math.ceil(diffMs / (1000 * 60 * 60 * 24)));
+      const el = document.getElementById("countdownValue");
+      if (diffDays === 0) {
+        el.textContent = "Aujourd’hui 🎅";
+      } else {
+        el.textContent = "J-" + diffDays;
+      }
+    }
+
+    // ===========================
+    // Neige décorative
+    // ===========================
+
+    function createSnowflakes() {
+      const container = document.getElementById("snowLayer");
+      const count = 35;
+      const symbols = ["❄", "✻", "✦"];
+
+      for (let i = 0; i < count; i++) {
+        const span = document.createElement("span");
+        span.className = "snowflake";
+        span.textContent = symbols[i % symbols.length];
+        const size = Math.random() * 8 + 6;
+        span.style.fontSize = size + "px";
+        span.style.left = Math.random() * 100 + "%";
+        span.style.opacity = (Math.random() * 0.5 + 0.3).toFixed(2);
+        const duration = Math.random() * 12 + 10;
+        span.style.animationDuration = duration + "s";
+        span.style.animationDelay = -(Math.random() * duration) + "s";
+        container.appendChild(span);
+      }
+    }
+
+    // ===========================
+    // Interactions
+    // ===========================
+
+    function setupInteractions() {
+      document.getElementById("filterPriority").addEventListener("change", renderGifts);
+      document.getElementById("filterCategory").addEventListener("change", renderGifts);
+      document.getElementById("filterPrice").addEventListener("change", renderGifts);
+
+      document.getElementById("scrollToGifts").addEventListener("click", () => {
+        document.getElementById("giftsSection").scrollIntoView({ behavior: "smooth" });
+      });
+      document.getElementById("scrollToMoments").addEventListener("click", () => {
+        document.getElementById("momentsSection").scrollIntoView({ behavior: "smooth" });
+      });
+
+      const surpriseCard = document.getElementById("surpriseCard");
+      surpriseCard.addEventListener("click", () => {
+        surpriseCard.classList.toggle("flipped");
+      });
+
+      const parentToggle = document.getElementById("parentModeToggle");
+      if (localStorage.getItem("noelParentModeEnabled_v2") === "true") {
+        document.body.classList.add("parents-mode");
+        parentToggle.checked = true;
+      }
+      parentToggle.addEventListener("change", () => {
+        if (parentToggle.checked) {
+          document.body.classList.add("parents-mode");
+          localStorage.setItem("noelParentModeEnabled_v2", "true");
+        } else {
+          document.body.classList.remove("parents-mode");
+          localStorage.setItem("noelParentModeEnabled_v2", "false");
+        }
+      });
+
+      // Musique de Noël
+      const audio = document.getElementById("noelAudio");
+      const musicBtn = document.getElementById("toggleMusic");
+      let isPlaying = false;
+
+      if (musicBtn && audio) {
+        musicBtn.addEventListener("click", async () => {
+          try {
+            if (!isPlaying) {
+              await audio.play();
+              isPlaying = true;
+              musicBtn.textContent = "⏸ Mettre la musique en pause";
+            } else {
+              audio.pause();
+              isPlaying = false;
+              musicBtn.textContent = "🎵 Lancer la musique de Noël";
+            }
+          } catch (e) {
+            console.error(e);
+            alert("Le navigateur a peut-être bloqué la lecture automatique. Réessayez en cliquant à nouveau 🙂");
+          }
+        });
+      }
+
+      // Ici tu peux mettre ton prénom directement si tu veux
+      // document.getElementById("signatureName").textContent = "Ton prénom";
+      // Et dans la lettre au Père Noël, remplace [Ton prénom] par ton vrai prénom.
+    }
+
+    // ===========================
+    // Init
+    // ===========================
+
+    document.addEventListener("DOMContentLoaded", () => {
+      buildCategoryOptions();
+      renderGifts();
+      renderMoments();
+      updateSummary();
+      updateCountdown();
+      createSnowflakes();
+      setupInteractions();
+    });
+  </script>
+</body>
+</html>
